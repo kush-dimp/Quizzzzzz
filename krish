@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Hub Dashboard - With Fixed Dynamic Classes</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    body { 
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    
+    .card-accent-bar::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, currentColor 0%, transparent 100%);
+      opacity: 0.6;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .animate-float {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .ripple-effect {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: rgba(255, 107, 157, 0.3);
+      animation: ripple 0.6s ease-out;
+      pointer-events: none;
+    }
+    
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+    
+    .tag-badge {
+      transition: all 0.2s;
+    }
+    
+    .tag-badge:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+  
+  <!-- Header -->
+  <header class="glass-card sticky top-0 z-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-bold text-slate-900">Quiz Hub</h1>
+        <p class="text-xs text-slate-500">Dashboard with Fixed Dynamic Classes ✅</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1.5 bg-emerald-50 text-emerald-700 text-xs font-semibold rounded-lg border border-emerald-200">
+          ✓ Classes Fixed
+        </span>
+        <button class="px-4 py-2 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-sm font-semibold rounded-xl hover:shadow-lg transition-all">
+          + New Quiz
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    
+    <!-- Info Banner -->
+    <div class="mb-6 bg-blue-50 border border-blue-200 rounded-2xl p-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h3 class="text-sm font-bold text-blue-900 mb-1">Dynamic Classes Fixed!</h3>
+          <p class="text-xs text-blue-700 leading-relaxed">
+            The QuizCard component now uses <code class="px-1.5 py-0.5 bg-blue-100 rounded font-mono">cardClasses</code> property 
+            with complete Tailwind class strings instead of template literal concatenation. 
+            Each card's border and background colors are now properly detected by Tailwind's JIT compiler.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="grid grid-cols-4 gap-4 mb-8">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 bg-violet-50 rounded-xl flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+          </svg>
+        </div>
+        <p class="text-2xl font-bold text-slate-900">1,247</p>
+        <p class="text-sm text-slate-500 mt-1">Total Quizzes</p>
+      </div>
+      
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <p class="text-2xl font-bold text-slate-900">342</p>
+        <p class="text-sm text-slate-500 mt-1">Active Today</p>
+      </div>
+      
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 bg-pink-50 rounded-xl flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+          </svg>
+        </div>
+        <p class="text-2xl font-bold text-slate-900">87%</p>
+        <p class="text-sm text-slate-500 mt-1">Avg Score</p>
+      </div>
+      
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center mb-3">
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <p class="text-2xl font-bold text-slate-900">12,845</p>
+        <p class="text-sm text-slate-500 mt-1">Completions</p>
+      </div>
+    </div>
+
+    <h2 class="text-lg font-bold text-slate-900 mb-4">Recent Quizzes</h2>
+
+    <!-- Quiz Cards Grid - BEFORE vs AFTER -->
+    <div class="mb-8">
+      <div class="bg-red-50 border-2 border-red-200 rounded-xl p-4 mb-4">
+        <h3 class="text-sm font-bold text-red-900 mb-2">❌ BEFORE (Broken)</h3>
+        <code class="text-xs text-red-700 bg-red-100 px-2 py-1 rounded font-mono">
+          className={`border ${p.border} ${p.bg}`}
+        </code>
+        <p class="text-xs text-red-600 mt-2">→ Results in undefined classes, Tailwind JIT purges them</p>
+      </div>
+      
+      <div class="bg-emerald-50 border-2 border-emerald-200 rounded-xl p-4 mb-6">
+        <h3 class="text-sm font-bold text-emerald-900 mb-2">✅ AFTER (Fixed)</h3>
+        <code class="text-xs text-emerald-700 bg-emerald-100 px-2 py-1 rounded font-mono">
+          className={`border ${p?.cardClasses || 'border-slate-200 bg-white'}`}
+        </code>
+        <p class="text-xs text-emerald-600 mt-2">→ Complete class strings, validated, with fallback</p>
+      </div>
+    </div>
+
+    <!-- Quiz Cards Grid - NOW WITH PROPER COLORS! -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      
+      <!-- Card 1 - Pink palette -->
+      <div class="relative card-accent-bar rounded-2xl overflow-hidden group border border-pink-200 bg-pink-50 shadow-md hover:shadow-xl hover:shadow-black/10 transition-all duration-200 cursor-pointer hover:-translate-y-1 text-pink-600">
+        <!-- Thumbnail -->
+        <div class="relative h-44 overflow-hidden bg-gradient-to-br from-pink-500 to-rose-600">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-8 -left-4 w-32 h-32 rounded-full bg-white/10"></div>
+          <div class="flex flex-col items-center justify-center h-full relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center shadow-lg animate-float text-3xl">
+              💻
+            </div>
+            <span class="text-white/90 text-xs font-semibold mt-3">Technology</span>
+          </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-2 line-clamp-2">JavaScript Fundamentals</h3>
+          <p class="text-xs text-slate-500 mb-3">Updated Dec 15, 2024</p>
+          
+          <!-- Stats -->
+          <div class="flex items-center gap-4 pt-3 border-t border-pink-100 text-xs text-slate-600">
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              25q
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              342
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+              87%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 - Blue palette -->
+      <div class="relative card-accent-bar rounded-2xl overflow-hidden group border border-blue-200 bg-blue-50 shadow-md hover:shadow-xl hover:shadow-black/10 transition-all duration-200 cursor-pointer hover:-translate-y-1 text-blue-500">
+        <div class="relative h-44 overflow-hidden bg-gradient-to-br from-blue-500 to-cyan-600">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-8 -left-4 w-32 h-32 rounded-full bg-white/10"></div>
+          <div class="flex flex-col items-center justify-center h-full relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center shadow-lg animate-float text-3xl">
+              🔬
+            </div>
+            <span class="text-white/90 text-xs font-semibold mt-3">Science</span>
+          </div>
+        </div>
+        
+        <div class="p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-2 line-clamp-2">Biology 101: Cell Structure</h3>
+          <p class="text-xs text-slate-500 mb-3">Updated Dec 14, 2024</p>
+          
+          <div class="flex items-center gap-4 pt-3 border-t border-blue-100 text-xs text-slate-600">
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              18q
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              156
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+              92%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 - Violet palette -->
+      <div class="relative card-accent-bar rounded-2xl overflow-hidden group border border-violet-200 bg-violet-50 shadow-md hover:shadow-xl hover:shadow-black/10 transition-all duration-200 cursor-pointer hover:-translate-y-1 text-violet-500">
+        <div class="relative h-44 overflow-hidden bg-gradient-to-br from-violet-500 to-purple-600">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-8 -left-4 w-32 h-32 rounded-full bg-white/10"></div>
+          <div class="flex flex-col items-center justify-center h-full relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center shadow-lg animate-float text-3xl">
+              🎨
+            </div>
+            <span class="text-white/90 text-xs font-semibold mt-3">Design</span>
+          </div>
+        </div>
+        
+        <div class="p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-2 line-clamp-2">UI/UX Design Principles</h3>
+          <p class="text-xs text-slate-500 mb-3">Updated Dec 13, 2024</p>
+          
+          <div class="flex items-center gap-4 pt-3 border-t border-violet-100 text-xs text-slate-600">
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              30q
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              278
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+              85%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 - Teal palette -->
+      <div class="relative card-accent-bar rounded-2xl overflow-hidden group border border-teal-200 bg-teal-50 shadow-md hover:shadow-xl hover:shadow-black/10 transition-all duration-200 cursor-pointer hover:-translate-y-1 text-teal-500">
+        <div class="relative h-44 overflow-hidden bg-gradient-to-br from-teal-500 to-emerald-600">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-8 -left-4 w-32 h-32 rounded-full bg-white/10"></div>
+          <div class="flex flex-col items-center justify-center h-full relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center shadow-lg animate-float text-3xl">
+              💼
+            </div>
+            <span class="text-white/90 text-xs font-semibold mt-3">Business</span>
+          </div>
+        </div>
+        
+        <div class="p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-2 line-clamp-2">Marketing Strategy Basics</h3>
+          <p class="text-xs text-slate-500 mb-3">Updated Dec 12, 2024</p>
+          
+          <div class="flex items-center gap-4 pt-3 border-t border-teal-100 text-xs text-slate-600">
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              22q
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              198
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+              79%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 - Rose palette -->
+      <div class="relative card-accent-bar rounded-2xl overflow-hidden group border border-rose-200 bg-rose-50 shadow-md hover:shadow-xl hover:shadow-black/10 transition-all duration-200 cursor-pointer hover:-translate-y-1 text-rose-500">
+        <div class="relative h-44 overflow-hidden bg-gradient-to-br from-rose-500 to-orange-500">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-8 -left-4 w-32 h-32 rounded-full bg-white/10"></div>
+          <div class="flex flex-col items-center justify-center h-full relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center shadow-lg animate-float text-3xl">
+              📚
+            </div>
+            <span class="text-white/90 text-xs font-semibold mt-3">General</span>
+          </div>
+        </div>
+        
+        <div class="p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-2 line-clamp-2">General Knowledge Trivia</h3>
+          <p class="text-xs text-slate-500 mb-3">Updated Dec 11, 2024</p>
+          
+          <div class="flex items-center gap-4 pt-3 border-t border-rose-100 text-xs text-slate-600">
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              50q
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              421
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+              91%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 - Amber palette -->
+      <div class="relative card-accent-bar rounded-2xl overflow-hidden group border border-amber-200 bg-amber-50 shadow-md hover:shadow-xl hover:shadow-black/10 transition-all duration-200 cursor-pointer hover:-translate-y-1 text-amber-500">
+        <div class="relative h-44 overflow-hidden bg-gradient-to-br from-amber-500 to-orange-400">
+          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-8 -left-4 w-32 h-32 rounded-full bg-white/10"></div>
+          <div class="flex flex-col items-center justify-center h-full relative z-10">
+            <div class="w-14 h-14 rounded-2xl bg-white/25 backdrop-blur-sm flex items-center justify-center shadow-lg animate-float text-3xl">
+              🏆
+            </div>
+            <span class="text-white/90 text-xs font-semibold mt-3">Certification</span>
+          </div>
+        </div>
+        
+        <div class="p-5">
+          <h3 class="font-bold text-slate-900 text-base mb-2 line-clamp-2">AWS Cloud Practitioner</h3>
+          <p class="text-xs text-slate-500 mb-3">Updated Dec 10, 2024</p>
+          
+          <div class="flex items-center gap-4 pt-3 border-t border-amber-100 text-xs text-slate-600">
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              65q
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+              </svg>
+              512
+            </span>
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+              83%
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Technical Details -->
+    <div class="mt-12 bg-slate-800 text-white rounded-2xl p-6">
+      <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+        </svg>
+        Technical Implementation
+      </h3>
+      
+      <div class="space-y-4">
+        <div>
+          <h4 class="text-sm font-semibold text-emerald-400 mb-2">✅ What Was Fixed:</h4>
+          <ul class="text-xs text-slate-300 space-y-1 ml-4">
+            <li>• Added <code class="bg-slate-700 px-1.5 py-0.5 rounded">cardClasses</code> property to PALETTE array entries</li>
+            <li>• Each palette now has complete class string: <code class="bg-slate-700 px-1.5 py-0.5 rounded">'border-pink-200 bg-pink-50'</code></li>
+            <li>• Replaced template literal <code class="bg-slate-700 px-1.5 py-0.5 rounded">${p.border} ${p.bg}</code> with <code class="bg-slate-700 px-1.5 py-0.5 rounded">${p?.cardClasses}</code></li>
+            <li>• Added validation with optional chaining and fallback defaults</li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-sm font-semibold text-blue-400 mb-2">🎨 Color Palettes Now Working:</h4>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <div class="bg-pink-50 border border-pink-200 text-pink-900 px-3 py-2 rounded-lg">Pink: Technology</div>
+            <div class="bg-blue-50 border border-blue-200 text-blue-900 px-3 py-2 rounded-lg">Blue: Science</div>
+            <div class="bg-violet-50 border border-violet-200 text-violet-900 px-3 py-2 rounded-lg">Violet: Design</div>
+            <div class="bg-rose-50 border border-rose-200 text-rose-900 px-3 py-2 rounded-lg">Rose: General</div>
+            <div class="bg-teal-50 border border-teal-200 text-teal-900 px-3 py-2 rounded-lg">Teal: Business</div>
+            <div class="bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 rounded-lg">Amber: Certifications</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
